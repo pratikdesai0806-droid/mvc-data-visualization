@@ -1,0 +1,124 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "A: Model",
+      "type": "shell",
+      "command": "python model.py",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "mvc"
+      }
+    },
+    {
+      "label": "A: C1",
+      "type": "shell",
+      "command": "python c1.py ${input:modelUrl}",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "mvc"
+      }
+    },
+    {
+      "label": "A: C2",
+      "type": "shell",
+      "command": "python c2.py ${input:modelUrl}",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "mvc"
+      }
+    },
+    {
+      "label": "B: Sheet View",
+      "type": "shell",
+      "command": "python view.py sheet ${input:modelUrl} ${input:myIp}",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "mvc"
+      }
+    },
+    {
+      "label": "B: Pie View",
+      "type": "shell",
+      "command": "python view.py pie ${input:modelUrl} ${input:myIp}",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "mvc"
+      }
+    },
+    {
+      "label": "B: Bar View",
+      "type": "shell",
+      "command": "python view.py bar ${input:modelUrl} ${input:myIp}",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "group": "mvc"
+      }
+    },
+    {
+      "label": "Laptop A - start Model + C1 + C2",
+      "dependsOn": [
+        "A: Model",
+        "A: C1",
+        "A: C2"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "Laptop B - start 3 Views",
+      "dependsOn": [
+        "B: Sheet View",
+        "B: Pie View",
+        "B: Bar View"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    },
+    {
+      "label": "One laptop - start all six",
+      "dependsOn": [
+        "A: Model",
+        "A: C1",
+        "A: C2",
+        "B: Sheet View",
+        "B: Pie View",
+        "B: Bar View"
+      ],
+      "dependsOrder": "parallel",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "modelUrl",
+      "type": "promptString",
+      "description": "Model URL (Laptop A), e.g. http://192.168.43.10:8000",
+      "default": "http://127.0.0.1:8000"
+    },
+    {
+      "id": "myIp",
+      "type": "promptString",
+      "description": "THIS laptop's own IP (for Views), e.g. 192.168.43.21",
+      "default": "127.0.0.1"
+    }
+  ]
+}
